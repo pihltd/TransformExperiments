@@ -42,7 +42,7 @@ def buildDict(csv_df, modelinfo):
     outputs = {'Model': modelinfo['thandle'], 'Version': modelinfo['tversion'], 'Node': None}
     package = {'Name': 'bento-transforms', 'Version': '0.1.0'}
     identities = identitiesList(csv_df)
-    finalyml['TransformDefintions'] = {'Defaults':{'Inputs':inputs, 'Outputs': outputs, 'Package': package}, 'Identities':identities}
+    finalyml['TransformDefinitions'] = {'Defaults':{'Inputs':inputs, 'Outputs': outputs, 'Package': package}, 'Identities':identities}
 
     return finalyml
 
