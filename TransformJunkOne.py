@@ -5,6 +5,7 @@ sys.path.append('../bento-transforms/src')
 sys.path.append('../bento-transforms/tests/samples')
 from bento_transforms.converters.converter import Converter
 from bento_transforms.mdf import TransformReader
+from bento_transforms.graph.meta import TransformModel
 
 class dotdict(dict):
     # Dot notation for dictionaries
@@ -16,10 +17,15 @@ mappingfile = '/media/sf_VMShare/ModelMapping/DeDup_CCDI_v3.1.0-CDS_v10.0.0.yml'
 #mappingfile = '/media/sf_VMShare/ModelMapping/CCDI_v3.1.0-CDS_v10.0.0.yml'
 
 
+
+
 tmdf = TransformReader(mappingfile, handle='tmdf', mdf_schema='/home/pihl/github/bento-transforms/tests/samples/mdf-schema-tf.yaml')
 print(f"TMDF:\n{tmdf}\tis of type:\t{type(tmdf)}")
 print(f"tmdf.mdf is of type {type(tmdf.mdf)}")
 print(tmdf.mdf['TransformDefinitions'].keys())  # Highest level keys from the transformation.  Nodes, Relationships, TransformDefinitions
+
+#tmdl = TransformModel()
+#print(f"tmdl type: {type(tmdl)}")
 #tmdfdot = dotdict(tmdf.mdf)
 tmdfdot = SimpleNamespace(**tmdf.mdf)
 transforms = SimpleNamespace(**tmdf.mdf['TransformDefinitions'])
